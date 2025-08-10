@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Write Studio — English Tutoring</title>
+  <link rel="icon" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    :root {
+      --bg: #fbfbfb;
+      --card: #ffffff;
+      --card-alt: #fffdf7;
+      --text: #1f1f1f;
+      --muted: #6b6b6b;
+      --accent: #caa34b;
+      --accent-hover: #b28c35;
+      --accent-2: #222;
+      --input-border: #ddd;
+      --input-focus: #caa34b;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
+      color: var(--text);
+    }
+
+    /* Header styles */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 24px;
+      background: transparent;
+      border-bottom: 1px solid #eee;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      max-width: 320px;
+    }
+
+    .brand img {
+      height: 140px;
+      width: auto;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .brand .title {
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .brand .subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 6px 8px;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 26px auto;
+      padding: 0 20px 90px;
+    }
+
+    /* Hero and grid styles unchanged from before */
+
+    .hero {
+      background: var(--card);
+      padding: 28px;
+      border-radius: 14px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 8px 30px rgba(34,34,34,0.06);
+    }
+
+    .hero .left {
+      flex: 1;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      color: var(--accent-2);
+    }
+
+    .hero p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .cta {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+
+    .btn.secondary:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 22px;
+      margin-top: 26px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(34,34,34,0.05);
+    }
+
+    .card h2 {
+      color: var(--accent-2);
+      margin-top: 0;
+    }
+
+    .price-list li {
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    /* Booking form improvements */
+
+    #booking {
+      background: var(--card-alt);
+      box-shadow: 0 8px 24px rgba(202, 163, 75, 0.15);
+      padding: 26px 24px;
+      border-radius: 14px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px; /* more vertical space between inputs */
+    }
+
+    label {
+      font-weight: 600;
+      color: var(--accent-2);
+      margin-bottom: 6px;
+    }
+
+    input, textarea, select {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.8px solid var(--input-border);
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--input-focus);
+      box-shadow: 0 0 6px rgba(202, 163, 75, 0.6);
+    }
+
+    button[type="submit"] {
+      margin-top: 8px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 14px 0;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--accent-hover);
+    }
+
+    #booking p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.4;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 880px) {
+      header {
+        justify-content: center;
+        text-align: center;
+        padding: 24px 16px;
+      }
+
+      .brand {
+        max-width: 100%;
+        align-items: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+        width: 100%;
+        margin-top: 12px;
+      }
+
+      .brand img {
+        height: 100px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="https://i.postimg.cc/c4WmBQ5y/Untitled-design.png" alt="The Write Studio logo" />
+      <h1 class="title">The Write Studio</h1>
+      <p class="subtitle">English tutoring • Clear, confident writing</p>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#booking">Book</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="left">
+        <h1>Personalised English tutoring for Years 7–11</h1>
+        <p>Clear explanations, smart exam strategies and confident speaking — tailored lessons that get results.</p>
+        <div class="cta">
+          <a class="btn" href="#booking">Book a session</a>
+          <a class="btn secondary" href="#services">View services</a>
+        </div>
+      </div>
+      <div style="min-width:220px;text-align:center;">
+        <div style="display:inline-block;padding:18px 22px;border-radius:12px;background:linear-gradient(180deg,#fff8ec,#fff5e6);box-shadow:0 8px 20px rgba(202,163,75,0.12);">
+          <div style="font-weight:700;font-size:1.3rem;color:var(--accent);">From $60</div>
+          <div style="font-size:0.9rem;color:var(--muted);margin-top:6px;">Per 1-hour lesson</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div>
+        <section id="about" class="card">
+          <h2>About Me</h2>
+          <p>Hi — I’m <strong>Dima Hijazi</strong>. I help high-school students improve their English for exams, assignments, and confidence in class. Lessons are tailored to your goals and learning style.</p>
+          <p style="margin-top:12px;color:var(--muted)"><strong>Specialties:</strong> Essay structure, exam technique, grammar made simple, speaking practice.</p>
+        </section>
+
+        <section id="services" class="card" style="margin-top:18px;">
+          <h2>Services & Pricing</h2>
+          <ul class="price-list" style="padding-left:16px;">
+            <li>Year 11 tutoring — 1 hour: <strong>$65</strong></li>
+            <li>Year 7 to 10 tutoring — 1 hour: <strong>$60</strong></li>
+          </ul>
+          <p style="color:var(--muted);margin-top:8px;">Other support: homework help, exam prep, English for assignments and presentations.</p>
+        </section>
+      </div>
+
+      <aside>
+        <section id="booking" class="card">
+          <h2>Book a Session</h2>
+          <form id="bookingForm" action="https://formspree.io/f/yourformid" method="POST">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" required />
+            
+            <label for="email">Email</label>
+            <input id="email" name="_replyto" type="email" required />
+            
+            <label for="date">Preferred date &amp; time</label>
+            <input id="date" name="preferred_date" type="datetime-local" required />
+            
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="message" rows="3"></textarea>
+            
+            <button type="submit">Request booking</button>
+          </form>
+          <p>After you submit, I’ll confirm by email and arrange payment. Replace the form action with your Formspree URL or connect a booking tool.</p>
+        </section>
+
+        <section id="contact" class="card" style="margin-top:18px;">
+          <h2>Contact</h2>
+          <p style="margin:6px 0;"><strong>Email:</strong> <a href="mailto:youremail@example.com">thewritestudio0@gmail.com</a></p>
+          <p style="margin:6px 0;"><strong>Phone:</strong> +61 424 441 178</p>
+          <p style="margin-top:10px;color:var(--muted);font-size:0.95rem;">Available weekday afternoons and weekends. Flexible online lessons via Zoom.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 The Write Studio — English tutoring. All rights reserved.
+  </footer>
+</body>
+</html>
